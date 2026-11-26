@@ -51,6 +51,13 @@ namespace COMP1115Lesson8Thu
         /// </summary>
         private void StartQuiz()
         {
+            // require username to start
+            if (String.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                ShowMessage("Enter your username", Color.Red);
+                return;
+            }
+
             // reset questions to start of array
             currentQuestion = 0;
 
@@ -351,7 +358,7 @@ namespace COMP1115Lesson8Thu
             var frmLeaderboard = new frmLeaderboard();
 
             frmLeaderboard.Show();
-            this.Hide();
+            // this.Hide();
         }
     }
 }
