@@ -16,12 +16,15 @@ namespace COMP1115Lesson8Thu
         int currentQuestion = 0;
         int correctAnswers = 0;
         bool isDark = false;
+        int questionCount = 0;
 
         public Form1()
         {
             InitializeComponent();
             LoadQuestions();
-
+            txtAnswer.Enabled = false;
+            btnSubmit.Enabled = false;
+            ShowMessage("Set # of Questions to Start", Color.Black);
         }
 
         /// <summary>
@@ -40,8 +43,26 @@ namespace COMP1115Lesson8Thu
             questions[4, 0] = "What's 'Mardi Gras' in English?";
             questions[4, 1] = "Fat Tuesday";
 
+            // StartQuiz();
+        }
+
+        /// <summary>
+        /// start a new quiz
+        /// </summary>
+        private void StartQuiz()
+        {
+            // reset questions to start of array
+            currentQuestion = 0;
+
+            // reset score
+            correctAnswers = 0;
+
             // show 1st question
             ShowQuestion(0);
+            ShowMessage("", Color.Black);
+
+            txtAnswer.Enabled = true;
+            btnSubmit.Enabled = true;
         }
 
         /// <summary>
@@ -110,42 +131,42 @@ namespace COMP1115Lesson8Thu
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-            try
-            {
-                // check for empty or all spaces answer
-                if (String.IsNullOrWhiteSpace(txtAnswer.Text))
-                {
-                    ShowMessage("Please enter an answer", Color.Red);
-                    txtAnswer.Focus();
-                    return;
-                }
+            //try
+            //{
+            //    // check for empty or all spaces answer
+            //    if (String.IsNullOrWhiteSpace(txtAnswer.Text))
+            //    {
+            //        ShowMessage("Please enter an answer", Color.Red);
+            //        txtAnswer.Focus();
+            //        return;
+            //    }
 
-                // validate 1st answer as int since 1st answer is numeric
-                int answer = int.Parse(txtAnswer.Text);
+            //    // validate 1st answer as int since 1st answer is numeric
+            //    int answer = int.Parse(txtAnswer.Text);
 
-                if (answer == int.Parse(questions[currentQuestion, 1]))
-                {
-                    ShowMessage("Correct", Color.Green);
-                    correctAnswers++;
-                }
-                else
-                {
-                    // user entered a number but not the correct answer
-                    ShowMessage("Incorrect", Color.Red);
-                }
-            }
-            catch (FormatException)
-            {
-                ShowMessage("Enter a whole number", Color.Red);
-                txtAnswer.Focus();  // what does Focus() do?
-                return; // don't do anything else in this method
-            }
-            catch (OverflowException)
-            {
-                ShowMessage("Input too large or too small", Color.Red);
-                txtAnswer.Focus();
-                return;
-            }
+            //    if (answer == int.Parse(questions[currentQuestion, 1]))
+            //    {
+            //        ShowMessage("Correct", Color.Green);
+            //        correctAnswers++;
+            //    }
+            //    else
+            //    {
+            //        // user entered a number but not the correct answer
+            //        ShowMessage("Incorrect", Color.Red);
+            //    }
+            //}
+            //catch (FormatException)
+            //{
+            //    ShowMessage("Enter a whole number", Color.Red);
+            //    txtAnswer.Focus();  // what does Focus() do?
+            //    return; // don't do anything else in this method
+            //}
+            //catch (OverflowException)
+            //{
+            //    ShowMessage("Input too large or too small", Color.Red);
+            //    txtAnswer.Focus();
+            //    return;
+            //}
 
             // does user answer match the answer value for current question
             // use ToLower to compare both strings all lowercase
@@ -164,7 +185,7 @@ namespace COMP1115Lesson8Thu
             currentQuestion++;
 
             // if there are more questions, show next question
-            if (currentQuestion < questions.GetLength(0))
+            if (currentQuestion < questionCount) //s.GetLength(0))
             {
                 ShowQuestion(currentQuestion);
             }
@@ -184,24 +205,47 @@ namespace COMP1115Lesson8Thu
             // disable Submit button as user has finished
             btnSubmit.Enabled = false;
             //lblQuestion.Text = $"Correct Answers: {correctAnswers}";
-            int percent = GetPercentScore(correctAnswers, questions.GetLength(0));
+            int percent = GetPercentScore(correctAnswers, questionCount);
             string letterGrade = GetGrade(percent);
-            lblQuestion.Text = $"Score: {correctAnswers}/{questions.GetLength(0)} ({percent})% - Grade: {letterGrade}";
+            lblQuestion.Text = $"Score: {correctAnswers}/{questionCount} ({percent})% - Grade: {letterGrade}";
+
+            // save to leaderboard text file
+            if (txtUsername.Text == "")
+            {
+                ShowMessage("Enter your username", Color.Red);
+                return;
+            }
+
+            string username = txtUsername.Text;
+            // AppendAllText() adds to file if it exists & creates it first if not
+            // each write attempt starts on a new line
+            System.IO.File.AppendAllText("leaderboard.txt", $"{username},{percent}{Environment.NewLine}");
         }
 
         private void btnRestart_Click(object sender, EventArgs e)
         {
-            // reset questions to start of array
-            currentQuestion = 0;
+            // reset question count
+            questionCount = 0;
 
-            // reset score
-            correctAnswers = 0;
+            txtQuestionCount.Text = "";
+            txtAnswer.Enabled = false;
+            btnSubmit.Enabled = false;
+            btnSetQuestionCount.Enabled = true;
+            ShowMessage("Set # of Questions to Start", Color.Black);
+            lblQuestion.Text = "";
 
-            // update UI
-            ShowMessage("Enter your answer to start", Color.Black);
-            ShowQuestion(0);
+            //StartQuiz();
+            //// reset questions to start of array
+            //currentQuestion = 0;
 
-            btnSubmit.Enabled = true;
+            //// reset score
+            //correctAnswers = 0;
+
+            //// update UI
+            //ShowMessage("Enter your answer to start", Color.Black);
+            //ShowQuestion(0);
+
+            //btnSubmit.Enabled = true;
         }
 
         private void btnTheme_Click(object sender, EventArgs e)
@@ -219,6 +263,12 @@ namespace COMP1115Lesson8Thu
                 btnTheme.BackColor = Color.DarkSlateGray;
                 btnTheme.ForeColor = Color.White;
                 isDark = false;
+                lblTimeLimit.ForeColor = Color.White;
+                lblQuestionCount.ForeColor = Color.White;
+                btnSetTimeLimit.BackColor = Color.DarkSlateGray;
+                btnSetTimeLimit.ForeColor = Color.White;
+                btnSetQuestionCount.BackColor = Color.DarkSlateGray;
+                btnSetQuestionCount.ForeColor = Color.White;
             }
             else
             {
@@ -233,6 +283,12 @@ namespace COMP1115Lesson8Thu
                 btnTheme.BackColor = Color.DimGray;
                 btnTheme.ForeColor = Color.White;
                 isDark = true;
+                lblTimeLimit.ForeColor = Color.Black;
+                lblQuestionCount.ForeColor = Color.Black;
+                btnSetTimeLimit.BackColor = Color.DimGray;
+                btnSetTimeLimit.ForeColor = Color.White;
+                btnSetQuestionCount.BackColor = Color.DimGray;
+                btnSetQuestionCount.ForeColor = Color.White;
             }
         }
 
@@ -259,9 +315,43 @@ namespace COMP1115Lesson8Thu
                 {
                     lblTimeLimit.Text = $"Time Limit: {timeLimit}";
                     ShowMessage("", Color.Black);
-                }              
+                }
             }
 
+        }
+
+        private void btnSetQuestionCount_Click(object sender, EventArgs e)
+        {
+            if (int.TryParse(txtQuestionCount.Text, out int numberOfQuestions) == false)
+            {
+                ShowMessage("Invalid Question Count", Color.Red);
+                txtAnswer.Enabled = false;
+                btnSubmit.Enabled = false;
+            }
+            else
+            {
+                if (numberOfQuestions < 1 || numberOfQuestions > questions.GetLength(0))
+                {
+                    ShowMessage("Invalid Question Count", Color.Red);
+                    txtAnswer.Enabled = false;
+                    btnSubmit.Enabled = false;
+                }
+                else
+                {
+                    questionCount = numberOfQuestions;
+                    StartQuiz();
+                    btnSetQuestionCount.Enabled = false;
+                }
+            }
+        }
+
+        private void btnLeaderboard_Click(object sender, EventArgs e)
+        {
+            // create new form instance in memory
+            var frmLeaderboard = new frmLeaderboard();
+
+            frmLeaderboard.Show();
+            this.Hide();
         }
     }
 }

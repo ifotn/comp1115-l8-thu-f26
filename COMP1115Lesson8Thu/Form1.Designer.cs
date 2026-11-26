@@ -37,42 +37,52 @@
             lblTimeLimit = new Label();
             txtTimeLimit = new TextBox();
             btnSetTimeLimit = new Button();
+            lblQuestionCount = new Label();
+            txtQuestionCount = new TextBox();
+            btnSetQuestionCount = new Button();
+            txtUsername = new TextBox();
+            lblUsername = new Label();
+            btnLeaderboard = new Button();
             SuspendLayout();
             // 
             // lblMessage
             // 
             lblMessage.AutoSize = true;
-            lblMessage.Location = new Point(587, 157);
+            lblMessage.Location = new Point(362, 329);
             lblMessage.Margin = new Padding(5, 0, 5, 0);
+            lblMessage.MinimumSize = new Size(637, 0);
             lblMessage.Name = "lblMessage";
-            lblMessage.Size = new Size(287, 32);
+            lblMessage.Size = new Size(637, 32);
             lblMessage.TabIndex = 0;
             lblMessage.Text = "Enter your answer to start";
+            lblMessage.TextAlign = ContentAlignment.TopCenter;
             // 
             // lblQuestion
             // 
             lblQuestion.AutoSize = true;
-            lblQuestion.Location = new Point(84, 281);
+            lblQuestion.Location = new Point(362, 466);
             lblQuestion.Margin = new Padding(5, 0, 5, 0);
+            lblQuestion.MaximumSize = new Size(637, 0);
+            lblQuestion.MinimumSize = new Size(637, 0);
             lblQuestion.Name = "lblQuestion";
-            lblQuestion.Size = new Size(78, 32);
+            lblQuestion.Size = new Size(637, 32);
             lblQuestion.TabIndex = 1;
-            lblQuestion.Text = "label1";
+            lblQuestion.TextAlign = ContentAlignment.TopCenter;
             // 
             // txtAnswer
             // 
-            txtAnswer.Location = new Point(587, 284);
+            txtAnswer.Location = new Point(362, 538);
             txtAnswer.Margin = new Padding(5);
             txtAnswer.Name = "txtAnswer";
-            txtAnswer.Size = new Size(633, 39);
+            txtAnswer.Size = new Size(637, 39);
             txtAnswer.TabIndex = 2;
             // 
             // btnSubmit
             // 
-            btnSubmit.Location = new Point(585, 369);
+            btnSubmit.Location = new Point(252, 614);
             btnSubmit.Margin = new Padding(5);
             btnSubmit.Name = "btnSubmit";
-            btnSubmit.Size = new Size(153, 45);
+            btnSubmit.Size = new Size(203, 45);
             btnSubmit.TabIndex = 3;
             btnSubmit.Text = "Submit";
             btnSubmit.UseVisualStyleBackColor = true;
@@ -80,10 +90,10 @@
             // 
             // btnRestart
             // 
-            btnRestart.Location = new Point(804, 374);
+            btnRestart.Location = new Point(474, 614);
             btnRestart.Margin = new Padding(5);
             btnRestart.Name = "btnRestart";
-            btnRestart.Size = new Size(153, 45);
+            btnRestart.Size = new Size(203, 45);
             btnRestart.TabIndex = 4;
             btnRestart.Text = "Restart";
             btnRestart.UseVisualStyleBackColor = true;
@@ -91,7 +101,7 @@
             // 
             // btnTheme
             // 
-            btnTheme.Location = new Point(1019, 374);
+            btnTheme.Location = new Point(696, 614);
             btnTheme.Margin = new Padding(5);
             btnTheme.Name = "btnTheme";
             btnTheme.Size = new Size(203, 45);
@@ -103,7 +113,7 @@
             // lblTimeLimit
             // 
             lblTimeLimit.AutoSize = true;
-            lblTimeLimit.Location = new Point(86, 65);
+            lblTimeLimit.Location = new Point(345, 129);
             lblTimeLimit.Margin = new Padding(5, 0, 5, 0);
             lblTimeLimit.Name = "lblTimeLimit";
             lblTimeLimit.Size = new Size(126, 32);
@@ -112,7 +122,7 @@
             // 
             // txtTimeLimit
             // 
-            txtTimeLimit.Location = new Point(322, 68);
+            txtTimeLimit.Location = new Point(581, 132);
             txtTimeLimit.Margin = new Padding(5);
             txtTimeLimit.Name = "txtTimeLimit";
             txtTimeLimit.Size = new Size(201, 39);
@@ -120,7 +130,7 @@
             // 
             // btnSetTimeLimit
             // 
-            btnSetTimeLimit.Location = new Point(587, 65);
+            btnSetTimeLimit.Location = new Point(846, 129);
             btnSetTimeLimit.Margin = new Padding(5);
             btnSetTimeLimit.Name = "btnSetTimeLimit";
             btnSetTimeLimit.Size = new Size(153, 45);
@@ -129,11 +139,72 @@
             btnSetTimeLimit.UseVisualStyleBackColor = true;
             btnSetTimeLimit.Click += btnSetTimeLimit_Click;
             // 
+            // lblQuestionCount
+            // 
+            lblQuestionCount.AutoSize = true;
+            lblQuestionCount.Location = new Point(345, 230);
+            lblQuestionCount.Name = "lblQuestionCount";
+            lblQuestionCount.Size = new Size(171, 32);
+            lblQuestionCount.TabIndex = 9;
+            lblQuestionCount.Text = "# of Questions";
+            // 
+            // txtQuestionCount
+            // 
+            txtQuestionCount.Location = new Point(581, 230);
+            txtQuestionCount.Name = "txtQuestionCount";
+            txtQuestionCount.Size = new Size(201, 39);
+            txtQuestionCount.TabIndex = 10;
+            // 
+            // btnSetQuestionCount
+            // 
+            btnSetQuestionCount.Location = new Point(848, 233);
+            btnSetQuestionCount.Name = "btnSetQuestionCount";
+            btnSetQuestionCount.Size = new Size(151, 43);
+            btnSetQuestionCount.TabIndex = 11;
+            btnSetQuestionCount.Text = "Start Quiz";
+            btnSetQuestionCount.UseVisualStyleBackColor = true;
+            btnSetQuestionCount.Click += btnSetQuestionCount_Click;
+            // 
+            // txtUsername
+            // 
+            txtUsername.Location = new Point(581, 42);
+            txtUsername.Margin = new Padding(5);
+            txtUsername.Name = "txtUsername";
+            txtUsername.Size = new Size(201, 39);
+            txtUsername.TabIndex = 13;
+            // 
+            // lblUsername
+            // 
+            lblUsername.AutoSize = true;
+            lblUsername.Location = new Point(345, 39);
+            lblUsername.Margin = new Padding(5, 0, 5, 0);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(121, 32);
+            lblUsername.TabIndex = 12;
+            lblUsername.Text = "Username";
+            // 
+            // btnLeaderboard
+            // 
+            btnLeaderboard.Location = new Point(918, 614);
+            btnLeaderboard.Margin = new Padding(5);
+            btnLeaderboard.Name = "btnLeaderboard";
+            btnLeaderboard.Size = new Size(203, 45);
+            btnLeaderboard.TabIndex = 14;
+            btnLeaderboard.Text = "Leaderboard";
+            btnLeaderboard.UseVisualStyleBackColor = true;
+            btnLeaderboard.Click += btnLeaderboard_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 31F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1300, 698);
+            Controls.Add(btnLeaderboard);
+            Controls.Add(txtUsername);
+            Controls.Add(lblUsername);
+            Controls.Add(btnSetQuestionCount);
+            Controls.Add(txtQuestionCount);
+            Controls.Add(lblQuestionCount);
             Controls.Add(btnSetTimeLimit);
             Controls.Add(txtTimeLimit);
             Controls.Add(lblTimeLimit);
@@ -162,5 +233,11 @@
         private Label lblTimeLimit;
         private TextBox txtTimeLimit;
         private Button btnSetTimeLimit;
+        private Label lblQuestionCount;
+        private TextBox txtQuestionCount;
+        private Button btnSetQuestionCount;
+        private TextBox txtUsername;
+        private Label lblUsername;
+        private Button btnLeaderboard;
     }
 }
