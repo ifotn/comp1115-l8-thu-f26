@@ -11,7 +11,10 @@ namespace COMP1115Lesson8Thu
     public partial class Form1 : Form
     {
         // create array of questions & answers
-        string[,] questions = new string[5, 2];
+        // string[,] questions = new string[5, 2];
+
+        // declare array of Question objects
+        Question[] quiz;
 
         int currentQuestion = 0;
         int correctAnswers = 0;
@@ -32,17 +35,15 @@ namespace COMP1115Lesson8Thu
         /// </summary>
         private void LoadQuestions()
         {
-            questions[0, 0] = "What is 2+2?";
-            questions[0, 1] = "4";
-            questions[1, 0] = "What day is our class?";
-            questions[1, 1] = "Thursday";
-            questions[2, 0] = "What language are we using?";
-            questions[2, 1] = "C#";
-            questions[3, 0] = "What's the capital of Denmark?";
-            questions[3, 1] = "Copenhagen";
-            questions[4, 0] = "What's 'Mardi Gras' in English?";
-            questions[4, 1] = "Fat Tuesday";
-
+            // populate quiz with array of new Question objects
+            quiz = new Question[]
+            {
+                new Question("What is 2+2?", "4"),
+                new Question("What day is our class?", "Thursday"),
+                new Question("What language are we using?", "C#"),
+                new Question("What's the capital of Denmark?", "Copenhagen"),
+                new Question("What's 'Mardi Gras' in English?", "Fat Tuesday")
+            };
             // StartQuiz();
         }
 
@@ -78,7 +79,8 @@ namespace COMP1115Lesson8Thu
         /// <param name="index">position in array of current question</param>
         private void ShowQuestion(int index)
         {
-            lblQuestion.Text = questions[index, 0];
+            // show Title property of 1st Question object in quiz array
+            lblQuestion.Text = quiz[index].Title;
         }
 
         /// <summary>
@@ -177,8 +179,8 @@ namespace COMP1115Lesson8Thu
 
             // does user answer match the answer value for current question
             // use ToLower to compare both strings all lowercase
-            if (txtAnswer.Text.ToLower() == questions[currentQuestion, 1].ToLower())
-            {
+            if (quiz[currentQuestion].CheckAnswer(txtAnswer.Text) == true)
+            { 
                 ShowMessage("Correct", Color.Green);
                 // add 1 to user's score
                 correctAnswers++;
@@ -337,7 +339,7 @@ namespace COMP1115Lesson8Thu
             }
             else
             {
-                if (numberOfQuestions < 1 || numberOfQuestions > questions.GetLength(0))
+                if (numberOfQuestions < 1 || numberOfQuestions > quiz.Length)
                 {
                     ShowMessage("Invalid Question Count", Color.Red);
                     txtAnswer.Enabled = false;

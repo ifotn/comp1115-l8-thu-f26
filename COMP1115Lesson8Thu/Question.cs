@@ -29,7 +29,7 @@ namespace COMP1115Lesson8Thu
         /// <returns>bool</returns>
         public bool CheckAnswer(string userAnswer)
         {
-            if (userAnswer == Answer)
+            if (userAnswer.ToLower() == Answer.ToLower())
             {
                 // correct
                 return true;
